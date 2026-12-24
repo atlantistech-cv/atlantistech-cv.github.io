@@ -163,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band" id="servicos">
   <div class="wrap">
     <h2>Serviços</h2>
-    <p class="lead">Uma primeira lista de serviços comuns. <span class="todo">Confirmar quais a empresa oferece</span></p>
+    <p class="lead">Tudo o que tem a ver com computadores, redes e informática.</p>
     <div class="grid" id="lista"></div>
   </div>
 </section>
@@ -212,15 +212,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     sup:'<circle cx="22" cy="22" r="16"/><circle cx="22" cy="22" r="6"/><path d="M10 10l8 8M34 10l-8 8M10 34l8-8M34 34l-8-8"/>',
     web:'<rect x="4" y="6" width="36" height="30" rx="3"/><path d="M4 14h36M10 10h2M15 10h2M14 22l-4 4 4 4M30 22l4 4-4 4M24 20l-4 12"/>',
     dat:'<ellipse cx="22" cy="10" rx="14" ry="5"/><path d="M8 10v24c0 3 6 5 14 5s14-2 14-5V10M8 22c0 3 6 5 14 5s14-2 14-5"/>',
+    cam:'<rect x="6" y="12" width="24" height="14" rx="3"/><path d="M30 16l8-4v14l-8-4M14 26v8M8 34h12"/><circle cx="16" cy="19" r="3"/>',
+    sat:'<path d="M10 30a16 16 0 0 1 16-16"/><path d="M8 36l10-10M14 12l18 18"/><ellipse cx="23" cy="21" rx="10" ry="4" transform="rotate(45 23 21)"/><path d="M30 6a10 10 0 0 1 8 8M28 10a6 6 0 0 1 6 6"/>',
     sec:'<path d="M22 4l15 6v10c0 10-7 17-15 20C14 37 7 30 7 20V10z"/><path d="M16 21l4 4 8-8"/>'
   };
   const servicos=[
     ['rep','Reparação de computadores','Portáteis e computadores de secretária: diagnóstico, troca de peças, limpeza e formatação.'],
-    ['net','Redes e Wi-Fi','Instalação e configuração de routers, cabos e Wi-Fi em casas, escritórios e lojas.'],
-    ['sup','Apoio técnico a empresas','Manutenção regular dos equipamentos e ajuda rápida quando algo deixa de funcionar.'],
+    ['net','Instalação de redes de internet','Cabos, routers e Wi-Fi em casas, escritórios e lojas, tudo configurado e a funcionar.'],
+    ['sup','Mais internet em casa','Melhoramos o sinal Wi-Fi em todas as divisões, com repetidores e redes bem configuradas.'],
+    ['cam','Instalação de câmaras','Câmaras de vigilância para casa e empresa, com acesso pelo telemóvel.'],
+    ['sat','Antenas Starlink','Instalação e configuração de antenas Starlink, com o router pronto a usar.'],
     ['web','Sites e email da empresa','Criação de sites simples e de email com o nome da sua empresa.'],
-    ['dat','Cópias de segurança e dados','Cópias de segurança automáticas e recuperação de ficheiros apagados ou de discos com avarias.'],
-    ['sec','Segurança informática','Antivírus, atualizações e proteção das contas contra vírus e burlas.']
+    ['sec','Apoio informático geral','Antivírus, cópias de segurança, atualizações e ajuda com qualquer problema de computador.']
   ];
   document.getElementById('lista').innerHTML=servicos.map(([i,t,d])=>
     `<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
