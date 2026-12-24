@@ -3,220 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlantis Tech</title>
+<title>Atlantis Tech | Serviços informáticos em Cabo Verde</title>
+<meta name="description" content="Reparação de computadores, redes de internet, câmaras, antenas Starlink e apoio informático na Praia, Santiago, Cabo Verde.">
+<meta name="theme-color" content="#0a2a5e">
 <link rel="icon" type="image/png" href="icon.png">
-<meta name="claude:search" content="Site de uma página para uma empresa de serviços informáticos. Mostra os serviços, como a empresa trabalha e os contactos, com um cabeçalho azul e uma ilustração de computador ligado a circuitos sobre o mar. Página de empresa, site institucional, landing page de assistência técnica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#07182e);--ink:light-dark(#0c1b2e,#e8f0fb);--soft:light-dark(#4a5a70,#a9bbd3);
---blue:#1a5fae;--deep:light-dark(#0e3f7a,#0b2a52);--sky:light-dark(#e9f2fc,#0d2442);--line:light-dark(#d5e3f3,#1c3a62);
---acc:#2bb6c9;--todo:light-dark(#fff3bf,#4a3d06);--todoink:light-dark(#6b5200,#ffe58a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --navy:#0a2a5e;--deep:#061a3d;--ink:#0d1b33;--soft:#52627a;
+  --teal:#19b3c4;--teal2:#0e8fa0;--orange:#f6a21a;
+  --bg:#ffffff;--tint:#f2f7fc;--line:#dfe8f3;
+  --radius:20px;--shadow:0 10px 30px -12px rgba(10,42,94,.25);--shadow-lg:0 30px 60px -20px rgba(6,26,61,.35);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,52px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.8vw,44px);font-weight:800}
 h3{font-size:19px;font-weight:700}
-p{margin:0 0 1em;max-width:62ch}
+p{margin:0 0 1em}
 a{color:inherit}
 img{max-width:100%;display:block}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.todo{background:var(--todo);color:var(--todoink);border:1px dashed currentColor;border-radius:6px;padding:1px 8px;font-weight:600;font-size:.92em;white-space:normal}
-.note{background:var(--todo);color:var(--todoink);text-align:center;padding:8px 16px;font-size:14px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.section{padding-block:clamp(64px,9vw,120px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--orange)}
+.lead{color:var(--soft);font-size:clamp(17px,1.6vw,19px);max-width:60ch}
+.head{max-width:720px;margin-bottom:44px}
+.center{text-align:center;margin-inline:auto}
+.center .lead{margin-inline:auto}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--orange);color:#1b1300;box-shadow:0 10px 24px -10px rgba(246,162,26,.8)}
+.btn-primary:hover{background:#ffb233;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:#0f3a7e;transform:translateY(-2px)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 /* cabeçalho */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
-.logo{background:#fff;border-radius:10px;padding:4px 10px}
-.logo img{height:46px;width:auto}
-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
-nav a:hover,nav a:focus-visible{background:var(--sky)}
-nav a.cta{background:var(--blue);color:#fff}
-@media(max-width:640px){nav a:not(.cta){display:none}.logo img{height:38px}}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--line);box-shadow:0 6px 20px -14px rgba(10,42,94,.4)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo img{height:48px;width:auto}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--navy)}
+nav a:hover{background:var(--tint)}
+nav .btn{min-height:44px;padding:0 20px;margin-left:8px;color:#1b1300}
+@media(max-width:760px){header nav a:not(.btn){display:none}.logo img{height:40px}nav .btn{padding:0 16px;font-size:14px}}
 
 /* topo */
-.hero{background:linear-gradient(160deg,var(--deep),#1a5fae 70%);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{font-size:18px;color:#dbe8f8}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid #fff}
-.btn.main{background:#fff;color:#0e3f7a}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.hero svg{width:100%;height:auto}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:320px}}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% -10%,rgba(25,179,196,.35),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(246,162,26,.18),transparent 60%),linear-gradient(160deg,var(--deep),var(--navy) 65%,#0b3b7a)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(110px,12vw,170px)}
+.hero h1 span{background:linear-gradient(90deg,#5fe3ef,var(--teal) 40%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,1.7vw,20px);color:#cfe0f5;max-width:54ch}
+.hero .eyebrow{color:#7fe6f0}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:500;color:#e3eefb;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.hero-art{position:relative}
+.hero-art .scene{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.35))}
+.float{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.96);color:var(--navy);font-weight:600;font-size:14px;box-shadow:var(--shadow-lg)}
+.float i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:none}
+.float svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.f1{top:6%;left:-4%}.f1 i{background:var(--teal)}
+.f2{bottom:10%;right:-2%}.f2 i{background:var(--orange)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{max-width:520px;margin-inline:auto;width:100%}.f1{left:0}.f2{right:0}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(50px,8vw,120px);z-index:1}
 
 /* serviços */
-.lead{color:var(--soft);font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:32px}
-.card{background:var(--sky);border-radius:16px;padding:24px}
-.card svg{width:44px;height:44px;margin-bottom:12px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme=dark] .card svg{stroke:#6fb1f5}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card svg{stroke:#6fb1f5}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
+.media>svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .media>svg{transform:scale(1.05)}
+.card .body{padding:24px 24px 28px}
+.card .tag{position:absolute;top:14px;left:14px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
+.card .tag svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card p{color:var(--soft);margin:0}
 
 /* como trabalhamos */
-.how{background:var(--deep);color:#fff}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:28px}
-.step{border-top:3px solid var(--acc);padding-top:16px}
-.step p{color:#cfe0f5;margin:0}
+.how{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s;position:relative;margin-top:48px}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 10px,transparent 10px 18px);opacity:.5}
+.step{position:relative;background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);text-align:center}
+.step .num{counter-increment:s;display:grid;place-items:center;width:68px;height:68px;margin:-64px auto 18px;border-radius:50%;background:linear-gradient(140deg,var(--teal),var(--navy));color:#fff;font:800 24px Montserrat,sans-serif;box-shadow:0 0 0 8px var(--tint)}
+.step .num::before{content:counter(s)}
+.step p{color:var(--soft);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:64px}.steps::before{display:none}}
+
+/* chamada */
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:clamp(36px,5vw,64px);color:#fff;background:radial-gradient(600px 300px at 100% 0,rgba(246,162,26,.35),transparent 60%),linear-gradient(135deg,var(--teal2),var(--navy));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.cta h2{margin-bottom:.3em}
+.cta p{color:#d9ecf6;margin:0;max-width:52ch}
+.cta::after{content:"";position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;border:40px solid rgba(255,255,255,.07);pointer-events:none}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
 
 /* contacto */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-dl{margin:0;display:grid;gap:14px}
-dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-dt{color:var(--soft);font-weight:500}dd{margin:0;font-weight:600}
-footer{background:#06142a;color:#a9bbd3;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.info{grid-template-columns:minmax(0,1fr)}}
+.info>a,.info>div{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:16px;background:var(--tint);text-decoration:none;transition:background .2s,transform .2s}
+.info>a:hover{background:#e6f0fb;transform:translateY(-2px)}
+.info i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;flex:none;box-shadow:var(--shadow)}
+.info i svg{width:20px;height:20px;fill:none;stroke:var(--teal2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info small{display:block;color:var(--soft);font-size:13px;font-weight:500;margin-bottom:2px}
+.info strong{font-weight:600;color:var(--navy);word-break:break-word}
+.info .wide{grid-column:1/-1}
+
+/* rodapé */
+footer{background:var(--deep);color:#9fb3cf;font-size:14px;padding-block:36px 96px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .flogo{background:#fff;border-radius:12px;padding:6px 12px}
+footer .flogo img{height:34px;width:auto}
+footer nav{flex-wrap:wrap}
+footer nav a{color:#cfe0f5;font-weight:500}
+footer nav a:hover{background:rgba(255,255,255,.08)}
+
+/* botão flutuante do WhatsApp */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(14,143,160,.8);transition:transform .2s,background .2s}
+.wa:hover{background:var(--teal2);transform:translateY(-3px)}
+.wa svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,179,196,.6)}70%{box-shadow:0 0 0 16px rgba(25,179,196,0)}100%{box-shadow:0 0 0 0 rgba(25,179,196,0)}}
+@media(max-width:520px){.wa span{display:none}.wa{padding:0;width:56px;justify-content:center}}
+
+/* animações */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+.blob{animation:drift 12s ease-in-out infinite alternate}
+.pulse-ring{transform-origin:center;transform-box:fill-box;animation:ring 3s ease-out infinite}
+.pulse-ring.r2{animation-delay:1.5s}
+@keyframes drift{to{transform:translate(18px,-14px)}}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.bob{animation:bob 6s ease-in-out infinite}
+.f2.bob{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
-
-<header>
+<header id="cabecalho">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Atlantis Tech, início"><img src="logo.png" alt="Atlantis Tech" width="820" height="248"></a>
-    <nav>
+    <nav aria-label="Principal">
       <a href="#servicos">Serviços</a>
       <a href="#como">Como trabalhamos</a>
-      <a class="cta" href="#contacto">Pedir assistência</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn-primary" href="#contacto">Pedir assistência</a>
     </nav>
   </div>
 </header>
 
-<section class="hero band" id="topo">
+<main>
+<section class="hero" id="topo">
   <div class="wrap">
     <div>
-      <h1>Informática que funciona, em casa e na empresa</h1>
-      <p>A Atlantis Tech trata da reparação, das redes e do apoio técnico dos seus equipamentos em Cabo Verde, para que possa trabalhar sem interrupções.</p>
-      <div class="btns">
-        <a class="btn main" href="#contacto">Pedir assistência</a>
-        <a class="btn" href="#servicos">Ver serviços</a>
+      <div class="eyebrow reveal">Serviços informáticos em Cabo Verde</div>
+      <h1 class="reveal" style="--d:.08s">Informática que funciona, <span>em casa e na empresa</span></h1>
+      <p class="reveal" style="--d:.16s">A Atlantis Tech trata da reparação, das redes e do apoio técnico dos seus equipamentos em Cabo Verde, para que possa trabalhar sem interrupções.</p>
+      <div class="btns reveal" style="--d:.24s">
+        <a class="btn btn-primary" href="https://wa.me/2385845485" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Pedir assistência
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
       </div>
+      <ul class="chips reveal" style="--d:.32s" aria-label="Alguns serviços">
+        <li>Reparação de PCs</li><li>Redes e Wi-Fi</li><li>Câmaras</li><li>Starlink</li>
+      </ul>
     </div>
-    <svg viewBox="0 0 560 400" role="img" aria-label="Portátil ligado por circuitos a um servidor, um telemóvel e um router, sobre o mar">
-      <defs>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb6c9" stop-opacity=".55"/><stop offset="1" stop-color="#0e3f7a" stop-opacity="0"/></linearGradient>
-        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#7fb6f0"/></linearGradient>
-        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fd"/><stop offset="1" stop-color="#b9cbe0"/></linearGradient>
-      </defs>
-      <!-- mar -->
-      <path d="M0 300 C80 285 140 315 220 300 S380 285 460 300 560 295 560 295 V400 H0Z" fill="url(#sea)"/>
-      <path d="M0 330 C90 318 160 342 250 330 S420 318 560 332" stroke="#9fe3ec" stroke-opacity=".5" stroke-width="2" fill="none"/>
-      <path d="M30 358 C120 348 200 368 290 358 S450 348 540 360" stroke="#9fe3ec" stroke-opacity=".3" stroke-width="2" fill="none"/>
-      <!-- circuitos -->
-      <g stroke="#9fd0ff" stroke-width="2.5" fill="none" stroke-linecap="round">
-        <path d="M280 205 V120 H420 V92"/>
-        <path d="M200 205 V150 H92 V118"/>
-        <path d="M360 230 H470 V200"/>
-        <path d="M160 238 H70 V262"/>
-      </g>
-      <g fill="#2bb6c9"><circle cx="420" cy="92" r="6"/><circle cx="92" cy="118" r="6"/><circle cx="470" cy="200" r="6"/><circle cx="70" cy="262" r="6"/><circle cx="280" cy="120" r="4"/><circle cx="200" cy="150" r="4"/></g>
-      <!-- servidor -->
-      <g transform="translate(386 20)">
-        <ellipse cx="34" cy="74" rx="38" ry="5" fill="#000" opacity=".18"/>
-        <rect width="68" height="72" rx="6" fill="url(#metal)"/>
-        <rect x="58" width="10" height="72" rx="3" fill="#9fb5cf"/>
-        <rect x="8" y="10" width="44" height="12" rx="3" fill="#1a5fae"/><rect x="8" y="30" width="44" height="12" rx="3" fill="#1a5fae"/><rect x="8" y="50" width="44" height="12" rx="3" fill="#1a5fae"/>
-        <circle cx="46" cy="16" r="2.5" fill="#5df2a2"/><circle cx="46" cy="36" r="2.5" fill="#5df2a2"/><circle cx="46" cy="56" r="2.5" fill="#ffd25e"/>
-      </g>
-      <!-- router -->
-      <g transform="translate(52 64)">
-        <path d="M14 20 L6 0 M66 20 L74 0" stroke="#dbe8f8" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="40" cy="56" rx="44" ry="5" fill="#000" opacity=".18"/>
-        <rect y="20" width="80" height="34" rx="8" fill="url(#metal)"/>
-        <rect y="44" width="80" height="10" rx="5" fill="#9fb5cf"/>
-        <circle cx="18" cy="34" r="3" fill="#5df2a2"/><circle cx="30" cy="34" r="3" fill="#5df2a2"/><circle cx="42" cy="34" r="3" fill="#2bb6c9"/>
-        <path d="M28 6 Q40 -4 52 6 M33 12 Q40 6 47 12" stroke="#9fd0ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      </g>
-      <!-- telemóvel -->
-      <g transform="translate(444 168) rotate(8)">
-        <rect width="46" height="84" rx="9" fill="#0b2a52"/>
-        <rect x="4" y="8" width="38" height="66" rx="4" fill="url(#scr)"/>
-        <rect x="8" y="16" width="20" height="4" rx="2" fill="#1a5fae"/><rect x="8" y="26" width="28" height="4" rx="2" fill="#1a5fae" opacity=".5"/>
-        <rect x="8" y="52" width="30" height="14" rx="4" fill="#1a5fae"/>
-      </g>
-      <!-- portátil -->
-      <g transform="translate(130 160)">
-        <ellipse cx="150" cy="148" rx="170" ry="10" fill="#000" opacity=".22"/>
-        <rect x="30" y="0" width="240" height="132" rx="10" fill="#0b2a52"/>
-        <rect x="42" y="12" width="216" height="108" rx="4" fill="url(#scr)"/>
-        <path d="M42 12 H258 V40 Q150 70 42 36Z" fill="#fff" opacity=".25"/>
-        <rect x="58" y="28" width="70" height="8" rx="4" fill="#1a5fae"/>
-        <rect x="58" y="44" width="120" height="6" rx="3" fill="#1a5fae" opacity=".45"/>
-        <rect x="58" y="56" width="96" height="6" rx="3" fill="#1a5fae" opacity=".45"/>
-        <g transform="translate(196 54)"><circle r="24" fill="#fff" opacity=".7"/><path d="M-11 0 L-3 8 L12 -8" stroke="#1a8f5e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <rect x="58" y="90" width="60" height="18" rx="5" fill="#1a5fae"/>
-        <path d="M0 132 H300 L286 148 H14Z" fill="url(#metal)"/>
-        <rect x="124" y="132" width="52" height="6" rx="3" fill="#9fb5cf"/>
-      </g>
-    </svg>
+
+    <div class="hero-art reveal" style="--d:.2s">
+      <svg class="scene" viewBox="0 0 560 480" role="img" aria-label="Ilustração de um portátil ligado a um router Wi-Fi, a uma câmara de vigilância e a uma antena de satélite">
+        <defs>
+          <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f6ff"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient>
+          <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d3e6"/></linearGradient>
+          <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b3c4"/><stop offset="1" stop-color="#f6a21a"/></linearGradient>
+          <radialGradient id="g-glow"><stop offset="0" stop-color="#19b3c4" stop-opacity=".55"/><stop offset="1" stop-color="#19b3c4" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="blob" cx="300" cy="230" r="210" fill="url(#g-glow)"/>
+        <circle cx="280" cy="240" r="190" fill="none" stroke="url(#g-ring)" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>
+        <circle cx="280" cy="240" r="140" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/>
+        <g stroke="#7fe6f0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="2 8">
+          <path d="M175 270 C120 250 110 190 120 160"/>
+          <path d="M385 270 C440 250 450 200 445 160"/>
+          <path d="M300 340 C300 385 360 400 410 400"/>
+        </g>
+        <g transform="translate(70 80)">
+          <circle class="pulse-ring" cx="50" cy="20" r="30" fill="none" stroke="#7fe6f0" stroke-width="2"/>
+          <circle class="pulse-ring r2" cx="50" cy="20" r="30" fill="none" stroke="#7fe6f0" stroke-width="2"/>
+          <path d="M22 40 L14 12 M78 40 L86 12" stroke="#e8f1fb" stroke-width="5" stroke-linecap="round"/>
+          <rect x="0" y="40" width="100" height="40" rx="12" fill="url(#g-metal)"/>
+          <rect x="0" y="66" width="100" height="14" rx="7" fill="#a9bfd8"/>
+          <circle cx="22" cy="56" r="4" fill="#2ee59d"/><circle cx="36" cy="56" r="4" fill="#2ee59d"/><circle cx="50" cy="56" r="4" fill="#19b3c4"/><circle cx="64" cy="56" r="4" fill="#f6a21a"/>
+        </g>
+        <g transform="translate(395 60)">
+          <ellipse cx="50" cy="96" rx="42" ry="6" fill="#000" opacity=".2"/>
+          <path d="M44 60 L36 94 H64 L56 60" fill="#c3d3e6"/>
+          <ellipse cx="50" cy="40" rx="44" ry="30" transform="rotate(-25 50 40)" fill="url(#g-metal)"/>
+          <ellipse cx="50" cy="40" rx="34" ry="21" transform="rotate(-25 50 40)" fill="#dbe7f4"/>
+          <path d="M50 42 L78 14" stroke="#7d93b0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="80" cy="12" r="5" fill="#f6a21a"/>
+          <path d="M92 -6 a18 18 0 0 1 10 18 M98 -18 a30 30 0 0 1 16 30" stroke="#ffd27a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(400 360)">
+          <rect x="44" y="-6" width="10" height="26" rx="3" fill="#c3d3e6"/>
+          <rect x="30" y="-14" width="40" height="10" rx="4" fill="#e8f1fb"/>
+          <rect x="0" y="18" width="86" height="40" rx="14" fill="url(#g-metal)"/>
+          <circle cx="66" cy="38" r="13" fill="#0a2a5e"/><circle cx="66" cy="38" r="6" fill="#19b3c4"/><circle cx="69" cy="35" r="2" fill="#fff"/>
+          <circle cx="18" cy="30" r="3" fill="#ff5a5a"/>
+        </g>
+        <g transform="translate(120 170)">
+          <ellipse cx="160" cy="176" rx="180" ry="12" fill="#000" opacity=".25"/>
+          <rect x="32" y="0" width="256" height="150" rx="12" fill="#0d1f40"/>
+          <rect x="44" y="12" width="232" height="126" rx="5" fill="url(#g-screen)"/>
+          <path d="M44 12 H276 V44 Q160 78 44 40Z" fill="#fff" opacity=".35"/>
+          <rect x="62" y="30" width="80" height="9" rx="4.5" fill="#0a2a5e"/>
+          <rect x="62" y="48" width="130" height="6" rx="3" fill="#0a2a5e" opacity=".35"/>
+          <rect x="62" y="60" width="104" height="6" rx="3" fill="#0a2a5e" opacity=".35"/>
+          <rect x="62" y="100" width="70" height="22" rx="11" fill="#f6a21a"/>
+          <g transform="translate(222 74)"><circle r="28" fill="#fff"/><circle r="28" fill="none" stroke="#19b3c4" stroke-width="4"/><path d="M-12 0 L-3 9 L13 -8" stroke="#0e8fa0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path d="M0 150 H320 L304 168 H16Z" fill="url(#g-metal)"/>
+          <rect x="132" y="150" width="56" height="7" rx="3.5" fill="#a9bfd8"/>
+        </g>
+      </svg>
+      <div class="float f1 bob"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></i>Rede e Wi-Fi</div>
+      <div class="float f2 bob"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.6-.6-2.5z"/></svg></i>Reparação e apoio</div>
+    </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64 C240 120 480 0 720 40 S1200 120 1440 56 V120 H0Z" fill="#19b3c4" opacity=".35"/><path d="M0 84 C260 130 520 30 760 64 S1220 120 1440 80 V120 H0Z" fill="#ffffff"/></svg>
 </section>
 
-<section class="band" id="servicos">
+<section class="section" id="servicos">
   <div class="wrap">
-    <h2>Serviços</h2>
-    <p class="lead">Tudo o que tem a ver com computadores, redes e informática.</p>
+    <div class="head reveal">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Serviços</h2>
+      <p class="lead">Tudo o que tem a ver com computadores, redes e informática.</p>
+    </div>
     <div class="grid" id="lista"></div>
   </div>
 </section>
 
-<section class="how band" id="como">
+<section class="section how" id="como">
   <div class="wrap">
-    <h2>Como trabalhamos</h2>
+    <div class="head center reveal">
+      <div class="eyebrow">Simples e claro</div>
+      <h2>Como trabalhamos</h2>
+    </div>
     <div class="steps">
-      <div class="step"><h3>Fala connosco</h3><p>Diga-nos o que se passa, por telefone, WhatsApp ou email. Respondemos com uma primeira avaliação.</p></div>
-      <div class="step"><h3>Recebe um orçamento</h3><p>Antes de começar, sabe o que vamos fazer e quanto custa. Sem surpresas no fim.</p></div>
-      <div class="step"><h3>Resolvemos</h3><p>Tratamos do trabalho na sua casa, na sua empresa ou na nossa oficina, e explicamos o que foi feito.</p></div>
+      <div class="step reveal"><div class="num" aria-hidden="true"></div><h3>Fala connosco</h3><p>Diga-nos o que se passa, por telefone, WhatsApp ou email. Respondemos com uma primeira avaliação.</p></div>
+      <div class="step reveal" style="--d:.12s"><div class="num" aria-hidden="true"></div><h3>Recebe um orçamento</h3><p>Antes de começar, sabe o que vamos fazer e quanto custa. Sem surpresas no fim.</p></div>
+      <div class="step reveal" style="--d:.24s"><div class="num" aria-hidden="true"></div><h3>Resolvemos</h3><p>Tratamos do trabalho na sua casa, na sua empresa ou na nossa oficina, e explicamos o que foi feito.</p></div>
     </div>
   </div>
 </section>
 
-<section class="contact band" id="contacto">
+<section class="section contact" id="contacto">
   <div class="wrap">
-    <div>
+    <div class="reveal">
+      <div class="eyebrow">Fale connosco</div>
       <h2>Contacto</h2>
       <p class="lead">Precisa de ajuda com um computador, a rede ou o site da sua empresa? Fale connosco.</p>
-      <div class="btns">
-        <a class="btn main" style="background:var(--blue);color:#fff;border-color:var(--blue)" href="https://wa.me/2385845485" target="_blank" rel="noopener">WhatsApp +238 584 54 85</a>
-      </div>
+      <p style="margin-top:28px"><a class="btn btn-dark" href="https://wa.me/2385845485" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        WhatsApp +238 584 54 85</a></p>
     </div>
-    <dl>
-      <div><dt>Telefone</dt><dd><a href="tel:+2385845485">+238 584 54 85</a></dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/2385845485" target="_blank" rel="noopener">+238 584 54 85</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:adelio@atlantistech.cv">adelio@atlantistech.cv</a></dd></div>
-      <div><dt>Morada</dt><dd>Praia, Santiago, Cabo Verde</dd></div>
-      <div><dt>Horário</dt><dd>Por marcação, contacte pelo WhatsApp</dd></div>
-    </dl>
+    <div class="info reveal" style="--d:.12s">
+      <a href="tel:+2385845485"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small>Telefone</small><strong>+238 584 54 85</strong></span></a>
+      <a href="https://wa.me/2385845485" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></i><span><small>WhatsApp</small><strong>+238 584 54 85</strong></span></a>
+      <a class="wide" href="mailto:adelio@atlantistech.cv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></i><span><small>Email</small><strong>adelio@atlantistech.cv</strong></span></a>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><span><small>Morada</small><strong>Praia, Santiago, Cabo Verde</strong></span></div>
+      <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><span><small>Horário</small><strong>Por marcação, contacte pelo WhatsApp</strong></span></div>
+    </div>
   </div>
 </section>
 
-<footer class="band" style="padding-block:28px">
+<section class="section" style="padding-top:0">
   <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <h2>Tem um problema com a informática?</h2>
+        <p>Envie uma mensagem e diga-nos o que se passa. Antes de começar, sabe o que vamos fazer e quanto custa.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/2385845485" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="flogo" href="#topo" aria-label="Atlantis Tech, voltar ao início"><img src="logo.png" alt="Atlantis Tech" width="820" height="248" loading="lazy"></a>
+    <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#como">Como trabalhamos</a><a href="#contacto">Contacto</a></nav>
     <span>© 2026 Atlantis Tech. Serviços informáticos em Cabo Verde.</span>
   </div>
 </footer>
 
+<a class="wa" href="https://wa.me/2385845485" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp: +238 584 54 85">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+  <span>WhatsApp</span>
+</a>
+
 <script>
 {
   const icons={
-    rep:'<rect x="4" y="5" width="36" height="24" rx="3"/><path d="M2 35h40M18 29v6M26 29v6"/><path d="M16 17l4 4 8-8"/>',
-    net:'<circle cx="22" cy="30" r="3"/><path d="M12 22a14 14 0 0 1 20 0M6 16a22 22 0 0 1 32 0M17 26a7 7 0 0 1 10 0"/>',
-    sup:'<circle cx="22" cy="22" r="16"/><circle cx="22" cy="22" r="6"/><path d="M10 10l8 8M34 10l-8 8M10 34l8-8M34 34l-8-8"/>',
-    web:'<rect x="4" y="6" width="36" height="30" rx="3"/><path d="M4 14h36M10 10h2M15 10h2M14 22l-4 4 4 4M30 22l4 4-4 4M24 20l-4 12"/>',
-    dat:'<ellipse cx="22" cy="10" rx="14" ry="5"/><path d="M8 10v24c0 3 6 5 14 5s14-2 14-5V10M8 22c0 3 6 5 14 5s14-2 14-5"/>',
-    cam:'<rect x="6" y="12" width="24" height="14" rx="3"/><path d="M30 16l8-4v14l-8-4M14 26v8M8 34h12"/><circle cx="16" cy="19" r="3"/>',
-    sat:'<path d="M10 30a16 16 0 0 1 16-16"/><path d="M8 36l10-10M14 12l18 18"/><ellipse cx="23" cy="21" rx="10" ry="4" transform="rotate(45 23 21)"/><path d="M30 6a10 10 0 0 1 8 8M28 10a6 6 0 0 1 6 6"/>',
-    sec:'<path d="M22 4l15 6v10c0 10-7 17-15 20C14 37 7 30 7 20V10z"/><path d="M16 21l4 4 8-8"/>'
+    rep:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M9 16v4M15 16v4"/>',
+    net:'<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M8 14V9M16 14V9M5 9a10 10 0 0 1 14 0"/>',
+    sup:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/>',
+    cam:'<rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l6-3v8l-6-3"/><circle cx="9" cy="12" r="2"/>',
+    sat:'<path d="M4 10a8 8 0 0 0 10 10"/><path d="M8 6l10 10M6 18l4-4"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/>',
+    web:'<rect x="2" y="3" width="20" height="16" rx="2"/><path d="M2 8h20M9 13l-2 2 2 2M15 13l2 2-2 2"/>',
+    sec:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>'
   };
+  const D='<defs><linearGradient id="m@" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c3d3e6"/></linearGradient><radialGradient id="l@"><stop offset="0" stop-color="#19b3c4" stop-opacity=".6"/><stop offset="1" stop-color="#19b3c4" stop-opacity="0"/></radialGradient></defs>';
+  const bg='<rect width="320" height="200" fill="url(#bg@)"/><circle cx="250" cy="40" r="120" fill="url(#l@)"/>';
+  const port=[0,1,2,3,4,5,6,7];
+  const art={
+    rep:'<g transform="translate(70 40)"><rect x="20" y="0" width="140" height="88" rx="8" fill="#0d1f40"/><rect x="28" y="8" width="124" height="72" rx="3" fill="#e8f6ff"/><rect x="0" y="88" width="180" height="10" rx="4" fill="url(#m@)"/><g transform="translate(60 18)"><rect width="60" height="44" rx="4" fill="#0e8fa0"/><g fill="#7fe6f0"><rect x="8" y="8" width="14" height="10" rx="2"/><rect x="28" y="8" width="24" height="6" rx="2"/><rect x="28" y="18" width="24" height="6" rx="2"/></g><g stroke="#ffd27a" stroke-width="2"><path d="M8 30h44M8 36h30"/></g></g></g><g transform="translate(225 100) rotate(35)"><rect x="-6" y="0" width="12" height="60" rx="5" fill="#f6a21a"/><rect x="-3" y="-28" width="6" height="30" rx="2" fill="url(#m@)"/></g>',
+    net:'<g transform="translate(40 50)"><rect x="0" y="0" width="240" height="64" rx="8" fill="#0d1f40"/><g fill="#1c3a6b">'+port.map(i=>`<rect x="${14+i*27}" y="16" width="20" height="16" rx="2"/>`).join('')+'</g><g fill="#2ee59d">'+port.map(i=>`<circle cx="${19+i*27}" cy="44" r="2.5"/>`).join('')+'</g></g><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M64 74 C64 140 40 150 30 210" stroke="#19b3c4"/><path d="M118 74 C118 140 110 160 104 210" stroke="#f6a21a"/><path d="M172 74 C172 140 190 160 200 210" stroke="#7fe6f0"/><path d="M226 74 C226 130 270 150 290 210" stroke="#ffffff" opacity=".8"/></g>',
+    sup:'<g transform="translate(160 140)"><g fill="none" stroke-linecap="round" stroke-width="10"><path d="M-90 -40 a110 110 0 0 1 180 0" stroke="#19b3c4" opacity=".5"/><path d="M-62 -18 a76 76 0 0 1 124 0" stroke="#7fe6f0" opacity=".8"/><path d="M-34 4 a42 42 0 0 1 68 0" stroke="#f6a21a"/></g><circle cx="0" cy="26" r="10" fill="#fff"/></g><g transform="translate(30 126)"><rect width="56" height="50" rx="6" fill="url(#m@)"/><path d="M8 14h40M8 24h28" stroke="#a9bfd8" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="38" r="5" fill="#2ee59d"/></g><g transform="translate(234 116)"><path d="M0 30 L28 6 L56 30Z" fill="url(#m@)"/><rect x="8" y="30" width="40" height="30" fill="url(#m@)"/><rect x="22" y="40" width="12" height="20" fill="#0e8fa0"/></g>',
+    cam:'<g transform="translate(60 42)"><rect x="0" y="0" width="22" height="130" rx="4" fill="#1c3a6b"/><path d="M22 34 H70" stroke="#c3d3e6" stroke-width="8" stroke-linecap="round"/><g transform="translate(60 6) rotate(12)"><rect width="140" height="56" rx="18" fill="url(#m@)"/><rect x="110" y="4" width="34" height="48" rx="14" fill="#dbe7f4"/><circle cx="122" cy="28" r="17" fill="#0a2a5e"/><circle cx="122" cy="28" r="8" fill="#19b3c4"/><circle cx="126" cy="24" r="3" fill="#fff"/><circle cx="20" cy="18" r="4" fill="#ff5a5a"/></g></g><path d="M250 100 L330 64 L330 200 L250 140Z" fill="#7fe6f0" opacity=".14"/>',
+    sat:'<g transform="translate(170 110)"><circle r="50" fill="none" stroke="#7fe6f0" stroke-width="1.5" opacity=".3"/><circle r="80" fill="none" stroke="#7fe6f0" stroke-width="1.5" opacity=".18"/></g><g transform="translate(96 36)"><path d="M64 84 L52 140 H96 L84 84" fill="#a9bfd8"/><rect x="40" y="138" width="68" height="10" rx="4" fill="url(#m@)"/><rect x="18" y="20" width="112" height="72" rx="10" transform="rotate(-20 74 56)" fill="url(#m@)"/><rect x="28" y="28" width="92" height="56" rx="6" transform="rotate(-20 74 56)" fill="#dbe7f4"/><circle cx="74" cy="56" r="6" fill="#f6a21a"/></g><g fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M240 50 a20 20 0 0 1 16 16"/><path d="M244 30 a40 40 0 0 1 32 32"/></g><circle cx="290" cy="24" r="3" fill="#fff"/><circle cx="40" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="300" cy="130" r="2" fill="#fff" opacity=".6"/>',
+    web:'<g transform="translate(46 26)"><rect width="220" height="150" rx="10" fill="#fff"/><rect width="220" height="24" rx="10" fill="#dbe7f4"/><rect y="14" width="220" height="10" fill="#dbe7f4"/><g fill="#a9bfd8"><circle cx="14" cy="12" r="4"/><circle cx="28" cy="12" r="4"/><circle cx="42" cy="12" r="4"/></g><rect x="14" y="38" width="192" height="50" rx="6" fill="#0a2a5e"/><rect x="26" y="52" width="80" height="8" rx="4" fill="#7fe6f0"/><rect x="26" y="66" width="50" height="10" rx="5" fill="#f6a21a"/><rect x="14" y="98" width="58" height="40" rx="6" fill="#e8f6ff"/><rect x="81" y="98" width="58" height="40" rx="6" fill="#e8f6ff"/><rect x="148" y="98" width="58" height="40" rx="6" fill="#e8f6ff"/></g><g transform="translate(236 128)"><rect width="66" height="46" rx="6" fill="#f6a21a"/><path d="M4 6 L33 26 L62 6" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></g>',
+    sec:'<g transform="translate(160 100)"><path d="M0 -70 L56 -48 V0 C56 38 30 62 0 76 C-30 62 -56 38 -56 0 V-48Z" fill="url(#m@)"/><path d="M0 -56 L44 -38 V0 C44 30 24 50 0 62Z" fill="#dbe7f4"/><path d="M-20 2 L-4 18 L24 -12" stroke="#0e8fa0" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(40 130)"><ellipse cx="22" cy="10" rx="22" ry="8" fill="#7fe6f0" opacity=".8"/><path d="M0 10v26c0 4 10 8 22 8s22-4 22-8V10" fill="#19b3c4" opacity=".7"/></g><g transform="translate(260 44) rotate(20)"><circle r="16" fill="none" stroke="#f6a21a" stroke-width="6"/><path d="M0 -26v8M0 18v8M-26 0h8M18 0h8" stroke="#f6a21a" stroke-width="6" stroke-linecap="round"/></g>'
+  };
+  const bgs={rep:['#0a2a5e','#0f4a92'],net:['#061a3d','#0a2a5e'],sup:['#0e8fa0','#0a2a5e'],cam:['#0a2a5e','#13305e'],sat:['#061a3d','#123c78'],web:['#0f4a92','#0e8fa0'],sec:['#0a2a5e','#0e8fa0']};
   const servicos=[
     ['rep','Reparação de computadores','Portáteis e computadores de secretária: diagnóstico, troca de peças, limpeza e formatação.'],
     ['net','Instalação de redes de internet','Cabos, routers e Wi-Fi em casas, escritórios e lojas, tudo configurado e a funcionar.'],
@@ -226,8 +354,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     ['web','Sites e email da empresa','Criação de sites simples e de email com o nome da sua empresa.'],
     ['sec','Apoio informático geral','Antivírus, cópias de segurança, atualizações e ajuda com qualquer problema de computador.']
   ];
-  document.getElementById('lista').innerHTML=servicos.map(([i,t,d])=>
-    `<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${icons[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+  document.getElementById('lista').innerHTML=servicos.map(([k,t,d],n)=>{
+    const [a,b]=bgs[k];
+    const svg=`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${D.replaceAll('@',k)}<defs><linearGradient id="bg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${bg.replaceAll('@',k)}${art[k].replaceAll('@',k)}</svg>`;
+    return `<article class="card reveal" style="--d:${(n%3)*0.1}s"><div class="media">${svg}<span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></span></div><div class="body"><h3>${t}</h3><p>${d}</p></div></article>`;
+  }).join('');
+
+  const h=document.getElementById('cabecalho');
+  const onScroll=()=>h.classList.toggle('scrolled',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(e=>e.classList.add('in'));
+  }else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(e=>io.observe(e));
+  }
 }
 </script>
 </body>
